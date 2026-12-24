@@ -73,3 +73,10 @@ test("looksEnglish() needs English grammar words, not just Latin letters", () =>
   assert.ok(!looksEnglish("Aap apna aavedan patra yahan jama kar sakte hain aur raseed le sakte hain"));
   assert.ok(!looksEnglish("Karnataka Bank Mysuru Branch IFSC KARB0000123"));
 });
+
+test("a Marathi question and the loanword for 'key' are not taken for Hindi", () => {
+  assert.equal(guess("Deva", "सर्व डेटा हटवायचा का?").lang, "mr");
+  assert.equal(guess("Deva", "सुरक्षित ब्राउझिंग बंद करायचे का?").lang, "mr");
+  assert.equal(guess("Deva", "कीबोर्ड की").lang, null);
+  assert.equal(guess("Deva", "दिल्ली की सड़कों का नक्शा").lang, "hi");
+});

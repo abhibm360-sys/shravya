@@ -69,19 +69,20 @@ const OPTIONS = { Deva: ["hi", "mr", "ne", "sa", "kok", "mai", "doi", "brx"], Be
 // Everyday grammar words and endings. Words that two of these languages share are left out on purpose.
 const words = (s) => new Set(s.split(" "));
 const DEVA = {
-  hi: { words: words("है हैं था थी थे का के की को में से पर और यह ये वह इस इसे उस नहीं भी कर कि जो अपने अपना अपनी आपके आपका आपकी लिए द्वारा गया गई गए रहा रही सकते सकता सकती होगा होगी करना करने किया"), ends: /(?:ें|ों|ाएं|ाएँ|िए|इए)$/ },
-  mr: { words: words("आहे आहेत नाही नाहीत आणि किंवा हे ते ती तो तुम्ही तुमच्या तुमचे तुमची तुमचा आपल्या करा असेल असल्यास झाले झाली केले केली होते येथे"), ends: /(?:च्या|साठी|मध्ये|ांना|ण्यात|ण्याची|ण्याचा|ण्याचे|ातील|ावर|ासह|ाचे|ांचे|ांची)$/ },
+  hi: { words: words("है हैं था थी थे के को में से पर और यह ये वह इस इसे उस नहीं भी कर कि जो अपने अपना अपनी आपके आपका आपकी लिए गया गई गए सकते सकता सकती होगा होगी करना करने किया"), ends: /(?:ें|ों|ाएं|ाएँ|िए|इए)$/,
+    weak: words("का की रहा रही द्वारा") }, // also Marathi's question word, the loanword "key", "stay", "by"
+  mr: { words: words("आहे आहेत नाही नाहीत आणि किंवा हे ते ती तो तुम्ही तुमच्या तुमचे तुमची तुमचा आपल्या करा असेल असल्यास झाले झाली केले केली होते येथे"), ends: /(?:च्या|साठी|मध्ये|ांना|ण्यात|ण्याची|ण्याचा|ण्याचे|ायचे|ायचा|ायची|ातील|ावर|ासह|ाचे|ांचे|ांची)$/ },
   ne: { words: words("छ छन् छैन यो र हुन्छ भएको गर्न गर्ने गर्नुहोस् पनि भने तपाईं तपाईंको तपाईँको नयाँ हुनेछ"), ends: /(?:हरू|हरु|लाई|हरूको|हरूका|हरूमा|नुहोस्|नेछ)$/ },
 };
 
 function guessDeva(text) {
   const score = { hi: 0, mr: 0, ne: 0 };
   for (const w of text.match(/[\p{Script=Devanagari}\u200c\u200d]+/gu) || []) {
-    for (const l in DEVA) if (DEVA[l].words.has(w) || DEVA[l].ends.test(w)) score[l]++;
+    for (const l in DEVA) score[l] += DEVA[l].words.has(w) || DEVA[l].ends.test(w) ? 1 : DEVA[l].weak?.has(w) ? 0.5 : 0;
     if (w.includes("ळ")) score.mr++; // everyday letter in Marathi, not used in standard Hindi or Nepali
   }
   const [first, second] = Object.entries(score).sort((a, b) => b[1] - a[1]);
-  return first[1] > second[1] * 2 ? first[0] : null;
+  return first[1] >= 1 && first[1] >= second[1] * 2 ? first[0] : null;
 }
 function guessBeng(text) {
   if (/[\u09F0\u09F1]/.test(text)) return "as"; // the letters ৰ and ৱ

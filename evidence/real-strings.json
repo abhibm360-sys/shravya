@@ -1,0 +1,132 @@
+{
+  "half": "test",
+  "languages": 55,
+  "language": {
+    "hi": {
+      "1-2 words": {
+        "strings": 900,
+        "right": 218,
+        "unsure": 681,
+        "wrong": 1
+      },
+      "3-5 words": {
+        "strings": 1431,
+        "right": 1134,
+        "unsure": 297,
+        "wrong": 0
+      },
+      "6+ words": {
+        "strings": 3132,
+        "right": 3116,
+        "unsure": 16,
+        "wrong": 0
+      }
+    },
+    "mr": {
+      "1-2 words": {
+        "strings": 1194,
+        "right": 161,
+        "unsure": 1033,
+        "wrong": 0
+      },
+      "3-5 words": {
+        "strings": 1929,
+        "right": 1318,
+        "unsure": 607,
+        "wrong": 4
+      },
+      "6+ words": {
+        "strings": 2309,
+        "right": 2194,
+        "unsure": 114,
+        "wrong": 1
+      }
+    },
+    "bn": {
+      "1-2 words": {
+        "strings": 1080,
+        "right": 547,
+        "unsure": 533,
+        "wrong": 0
+      },
+      "3-5 words": {
+        "strings": 1871,
+        "right": 1598,
+        "unsure": 273,
+        "wrong": 0
+      },
+      "6+ words": {
+        "strings": 2510,
+        "right": 2494,
+        "unsure": 15,
+        "wrong": 1
+      }
+    },
+    "ur": {
+      "1-2 words": {
+        "strings": 846,
+        "right": 524,
+        "unsure": 322,
+        "wrong": 0
+      },
+      "3-5 words": {
+        "strings": 1586,
+        "right": 1428,
+        "unsure": 158,
+        "wrong": 0
+      },
+      "6+ words": {
+        "strings": 3057,
+        "right": 3042,
+        "unsure": 15,
+        "wrong": 0
+      }
+    },
+    "ar": {
+      "1-2 words": {
+        "strings": 1157,
+        "right": 0,
+        "unsure": 1157,
+        "wrong": 0
+      },
+      "3-5 words": {
+        "strings": 1820,
+        "right": 0,
+        "unsure": 1820,
+        "wrong": 0
+      },
+      "6+ words": {
+        "strings": 2524,
+        "right": 0,
+        "unsure": 2524,
+        "wrong": 0
+      }
+    },
+    "fa": {
+      "1-2 words": {
+        "strings": 1229,
+        "right": 0,
+        "unsure": 1229,
+        "wrong": 0
+      },
+      "3-5 words": {
+        "strings": 1776,
+        "right": 0,
+        "unsure": 1776,
+        "wrong": 0
+      },
+      "6+ words": {
+        "strings": 2483,
+        "right": 0,
+        "unsure": 2483,
+        "wrong": 0
+      }
+    }
+  },
+  "strings": 324742,
+  "legacyFalse": 0,
+  "otherLatin": 98610,
+  "takenForEnglish": 2106,
+  "englishSentences": 2686,
+  "englishFound": 2014
+}
