@@ -1,5 +1,5 @@
 // Turns the pieces of a page into findings.
-import { accepts, canonical, explain, guess, isAutonym, languageName, looksEnglish, scriptName } from "./language.js";
+import { accepts, canonical, explain, guess, isAutonym, isIndianTag, languageName, looksEnglish, scriptName } from "./language.js";
 import { legacyFont, legacyText } from "./legacy.js";
 import { vagueLink } from "./links.js";
 import { plan } from "./plan.js";
@@ -32,7 +32,7 @@ export function examine(rootEl, api, { assume = {} } = {}) {
   }
 
   // 2. Which language does each run of text need?
-  const flagged = []; // runs in the wrong language, in document order
+  let flagged = []; // runs in the wrong language, in document order
   for (const p of pieces) {
     if (p.legacy) continue;
     const mixed = p.runs.some((r) => r.script !== "Latn");
@@ -49,6 +49,8 @@ export function examine(rootEl, api, { assume = {} } = {}) {
       flagged.push(need);
     }
   }
+  // English without a language matters only where it stands next to Indian text; other checkers cover the rest
+  if (!flagged.some((n) => n.indian)) flagged = flagged.filter((n) => isIndianTag(n.piece.written));
   const same = {}; // all mismarked text of one script, to settle short labels by the rest of the page
   for (const n of flagged) if (n.indian && !isAutonym(n.text)) same[n.script] = `${same[n.script] || ""} ${n.text}`;
   const pageGuess = {};

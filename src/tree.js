@@ -39,7 +39,7 @@ export function read(rootEl, api) {
     }
     if (!CLOSED.has(tag)) for (const child of api.children(el)) {
       if (api.isText(child)) {
-        const slot = { needs: [], canWrap: here.canWrap && api.canWrap(child), textNode: child };
+        const slot = { needs: [], get canWrap() { return here.canWrap && api.canWrap(child); }, textNode: child };
         node.texts.push(slot);
         add(api.text(child), node, { textNode: child, written, font: here.font, code: here.code, owner: slot.needs });
       } else if (api.isElement(child)) {
@@ -70,8 +70,9 @@ function linkName(el, api) {
 export function selector(node) {
   const out = [];
   for (let n = node; n; n = n.parent) {
-    const same = n.parent ? n.parent.kids.filter((k) => k.tag === n.tag) : [];
-    out.unshift(same.length > 1 ? `${n.tag}:nth-of-type(${same.indexOf(n) + 1})` : n.tag);
+    let nth = 0, count = 0;
+    for (const k of n.parent?.kids ?? []) if (k.tag === n.tag) { count++; if (k === n) nth = count; }
+    out.unshift(count > 1 ? `${n.tag}:nth-of-type(${nth})` : n.tag);
   }
   return out.join(" > ");
 }

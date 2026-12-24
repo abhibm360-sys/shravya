@@ -1,5 +1,5 @@
 {
-  "about": "The 22 scheduled languages of India and English: English name, then the language's name for itself. First entries come from Unicode CLDR 49 and are checked by a test; browsers ship too little of this data to rely on.",
+  "about": "The 22 scheduled languages of India and English, then a few neighbours that share a script with them: English name, then the language's name for itself. First entries come from Unicode CLDR 49 and are checked by a test; browsers ship too little of this data to rely on.",
   "languages": {
     "as": {"name": "Assamese", "own": ["অসমীয়া"]},
     "bn": {"name": "Bangla", "own": ["বাংলা", "বাঙলা"]},
@@ -24,5 +24,11 @@
     "ta": {"name": "Tamil", "own": ["தமிழ்"]},
     "te": {"name": "Telugu", "own": ["తెలుగు"]},
     "ur": {"name": "Urdu", "own": ["اردو", "اُردُو"]}
+  },
+  "neighbours": {
+    "ar": {"name": "Arabic", "own": ["العربية"]},
+    "fa": {"name": "Persian", "own": ["فارسی"]},
+    "ps": {"name": "Pashto", "own": ["پښتو"]},
+    "bho": {"name": "Bhojpuri", "own": ["भोजपुरी"]}
   }
 }

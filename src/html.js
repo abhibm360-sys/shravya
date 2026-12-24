@@ -11,6 +11,10 @@ const startTag = (el) => el.sourceCodeLocation && (el.sourceCodeLocation.startTa
 export function load(html) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
   const root = doc.childNodes.find((n) => n.tagName === "html");
+  for (let level = [root], depth = 0; level.length; depth++) {
+    if (depth > 1000) throw new RangeError("the page is nested more than 1,000 levels deep (browsers stop at 512)");
+    level = level.flatMap((n) => n.childNodes || []);
+  }
   // Misnested tags make the parser copy an element; one start tag then serves several, so it must not be edited
   const uses = new Map(), sheets = [];
   (function scan(n) {

@@ -1,0 +1,30 @@
+:root { color-scheme: light dark; --ink: #1c1b19; --soft: #55524c; --paper: #fbfaf7; --line: #cfcac0; --field: #fff; --mark: #8a2f12; --act: #14532d; --on-act: #fff;
+  font: 1.0625rem/1.6 system-ui, "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Oriya", sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ece9e2; --soft: #b3aea4; --paper: #181715; --line: #47433c; --field: #211f1c; --mark: #f0a283; --act: #a7d7b5; --on-act: #0d2415; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 2rem 1.25rem 3rem; background: var(--paper); color: var(--ink); }
+.name { margin: 0; color: var(--mark); font-size: 1.25rem; word-spacing: .4em; }
+h1 { margin: .25rem 0 .75rem; font-size: clamp(1.6rem, 5.5vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+.lead { margin: 0; font-size: 1.15rem; color: var(--soft); }
+section { margin-top: 2.5rem; }
+h2 { margin: 0 0 .5rem; font-size: 1.3rem; scroll-margin-top: 1rem; }
+label { font-weight: 600; }
+textarea { display: block; width: 100%; margin-top: .35rem; padding: .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); font: .95rem/1.6 ui-monospace, "Noto Sans Mono", monospace; resize: vertical; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 0; position: relative; }
+button, .file { min-height: 2.75rem; padding: .6rem 1.1rem; border: 1px solid var(--act); border-radius: 6px; font: inherit; font-weight: 600; line-height: 1.4; cursor: pointer; }
+button { background: var(--act); color: var(--on-act); }
+.file { color: var(--act); }
+#file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+:focus-visible, #file:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.file:has(+ #file:focus-visible) { outline: 3px solid var(--mark); outline-offset: 2px; }
+#summary { font-size: 1.1rem; }
+#findings { margin: 1rem 0; padding: 0; list-style: none; }
+#findings li { padding: .8rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.error strong { color: var(--mark); }
+q { color: var(--soft); }
+li > br + q { font-size: 1.15rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .4rem .5rem .4rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: bottom; }
+td, thead th:not(:first-child) { text-align: right; }
+tbody th { font-weight: 400; }
+footer { margin-top: 2.5rem; color: var(--soft); }

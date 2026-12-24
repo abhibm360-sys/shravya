@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- policy -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shravya: can this page be read aloud?</title>
+<!-- css -->
+</head>
+<body>
+<header>
+  <p class="name"><span lang="kn">ಶ್ರವ್ಯ</span> <span lang="hi">श्रव्य</span> <span lang="te">శ్రవ్య</span></p>
+  <h1>Can this page be read aloud in its own language?</h1>
+  <p class="lead">Shravya finds Indian-language text that a screen reader can get wrong because the page marks it as English, or stores it in a pre-Unicode font. It repairs the language marks for you.</p>
+</header>
+<main>
+  <section aria-labelledby="try">
+    <h2 id="try">Check a page</h2>
+    <p id="hint">Paste a page's HTML or open a saved page. Nothing leaves this browser.</p>
+    <label for="source">HTML of the page</label>
+    <textarea id="source" spellcheck="false" aria-describedby="hint" rows="12"></textarea>
+    <p class="actions">
+      <button id="check" type="button">Check this page</button>
+      <label class="file" for="file">Open a file</label>
+      <input id="file" type="file" accept=".html,.htm,text/html">
+    </p>
+  </section>
+  <section aria-labelledby="result">
+    <h2 id="result">Result</h2>
+    <p id="summary" role="status"></p>
+    <ol id="findings"></ol>
+    <p><button id="save" type="button" hidden>Save the repaired page</button></p>
+  </section>
+  <section aria-labelledby="why">
+    <h2 id="why">Why it matters</h2>
+    <p>The open-source speech engine eSpeak NG 1.52 was given the names of 100 countries in each language, marked as English. This is how many it still said correctly.</p>
+    <table>
+      <thead><tr><th scope="col">Language</th><th scope="col">Said right</th><th scope="col">Said differently</th><th scope="col">Spelled out letter by letter</th></tr></thead>
+      <tbody id="speech"></tbody>
+    </table>
+    <p>Other speech engines behave differently. Text typed in fonts such as Kruti Dev or Nudi is worse: no voice can read it, whatever the page says.</p>
+  </section>
+</main>
+<footer><p>Free software under the MIT licence. Rules and word lists are data files that anyone can correct.</p></footer>
+<!-- js -->
+</body>
+</html>

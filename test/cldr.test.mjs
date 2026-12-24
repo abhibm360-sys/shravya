@@ -32,7 +32,7 @@ test("the bundled language names match Unicode CLDR, so every runtime gives the 
   const { default: data } = await import("../data/languages.json", { with: { type: "json" } });
   const lang = (l) => Object.values(require(`cldr-localenames-full/main/${l}/languages.json`).main)[0].localeDisplayNames.languages;
   assert.deepEqual(Object.keys(data.languages).sort(), [...SCHEDULED, "en"].sort());
-  for (const [code, { name, own }] of Object.entries(data.languages)) {
+  for (const [code, { name, own }] of Object.entries({ ...data.languages, ...data.neighbours })) {
     assert.equal(name, lang("en")[code], code);
     assert.equal(own[0], lang(code)[code], code);
   }

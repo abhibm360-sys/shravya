@@ -1,0 +1,137 @@
+{
+  "engine": "eSpeak NG 1.52.0",
+  "marked_as_english": {
+    "as": {
+      "words": 100,
+      "same": 25,
+      "spelled": 55,
+      "different": 20
+    },
+    "bn": {
+      "words": 100,
+      "same": 99,
+      "spelled": 0,
+      "different": 1
+    },
+    "gu": {
+      "words": 100,
+      "same": 93,
+      "spelled": 0,
+      "different": 7
+    },
+    "hi": {
+      "words": 100,
+      "same": 78,
+      "spelled": 1,
+      "different": 21
+    },
+    "kn": {
+      "words": 100,
+      "same": 100,
+      "spelled": 0,
+      "different": 0
+    },
+    "kok": {
+      "words": 100,
+      "same": 0,
+      "spelled": 0,
+      "different": 100
+    },
+    "ml": {
+      "words": 100,
+      "same": 100,
+      "spelled": 0,
+      "different": 0
+    },
+    "mr": {
+      "words": 100,
+      "same": 63,
+      "spelled": 0,
+      "different": 37
+    },
+    "ne": {
+      "words": 100,
+      "same": 33,
+      "spelled": 0,
+      "different": 67
+    },
+    "or": {
+      "words": 100,
+      "same": 0,
+      "spelled": 100,
+      "different": 0
+    },
+    "pa": {
+      "words": 100,
+      "same": 80,
+      "spelled": 2,
+      "different": 18
+    },
+    "sd": {
+      "words": 100,
+      "same": 0,
+      "spelled": 100,
+      "different": 0
+    },
+    "ta": {
+      "words": 100,
+      "same": 98,
+      "spelled": 0,
+      "different": 2
+    },
+    "te": {
+      "words": 100,
+      "same": 0,
+      "spelled": 100,
+      "different": 0
+    },
+    "ur": {
+      "words": 100,
+      "same": 0,
+      "spelled": 100,
+      "different": 0
+    }
+  },
+  "samples": [
+    {
+      "text": "ଭାରତ",
+      "note": "India, in Odia",
+      "right": "bʰˈaɾɔtˌɔ",
+      "marked_en": "ɔːɹˈiaːlˌɛtəbˈiːtˈuːdˈiː ɔːɹˈiaːlˌɛtəbˈiːθɹˈiːˈiː ɔːɹˈiaːlˌɛtəbˈiːθɹˈiːzˈiəɹəʊ ɔːɹˈiaːlˌɛtəbˈiːtˈuːfˈɔː"
+    },
+    {
+      "text": "ప్రభుత్వం",
+      "note": "government, in Telugu",
+      "right": "prˈabʰutʋan",
+      "marked_en": "tˈɛluɡu(te)pˈa(en) tˈɛluɡu(te)ʋˈottu(en) tˈɛluɡu(te)rˈa(en) tˈɛluɡu(te)bʰˈa(en) tˈɛluɡu(te)ʰχˈu(en) tˈɛluɡu(te)tˈa(en) tˈɛluɡu(te)ʋˈottu(en) tˈɛluɡu(te)ʋˈa(en) tˈɛluɡu(te)ˈan(en)"
+    },
+    {
+      "text": "سرکاری",
+      "note": "official, in Urdu",
+      "right": "sˌərkˈaːri",
+      "marked_en": "ˈaɹəbɪksˈiːn ˈaɹəbɪkrˈɑːʔ ˈaɹəbɪkkˈaːf ˈaɹəbɪkalˈif ˈaɹəbɪkrˈɑːʔ ˈaɹəbɪkfˈɑːsi jˈe"
+    },
+    {
+      "text": "ಸರ್ಕಾರ",
+      "note": "government, in Kannada",
+      "right": "sˈɐrkaːɹɐ",
+      "marked_en": "(kn)sˈɐrkaːɹɐ(en)"
+    }
+  ],
+  "legacy": [
+    {
+      "stored": "Hkkjr ljdkj",
+      "meant": "भारत सरकार",
+      "note": "Government of India, typed in Kruti Dev",
+      "unicode": "bʰˈaːɾət sˌəɾkˈaːɾ",
+      "as_stored": "(en)ˌeɪtʃkˌeɪkˈeɪdʒˌeɪˈɑːɹ ˌɛldʒˌeɪdˈiːkˌeɪdʒˈeɪ(hi)"
+    },
+    {
+      "stored": "PÀ£ÁðlPÀ ¸ÀPÁðgÀ",
+      "meant": "ಕರ್ನಾಟಕ ಸರ್ಕಾರ",
+      "note": "Government of Karnataka, typed in Nudi",
+      "unicode": "kˈɐrnaːʈˌɐkɐ sˈɐrkaːɹɐ",
+      "as_stored": "(en)pˈa ˈɑːðəl pˈa ˈap ˈɑːðɡ a(kn)"
+    }
+  ]
+}

@@ -51,8 +51,9 @@ async function main() {
   const results = [];
   for (const name of files) {
     const html = await load(name);
-    if (!values.fix) { results.push({ page: name, ...check(html, { assume }) }); continue; }
-    const r = fix(html, { assume });
+    const attempt = (f) => { try { return f(html, { assume }); } catch (e) { throw new Usage(`${name}: ${e.message}`); } };
+    if (!values.fix) { results.push({ page: name, ...attempt(check) }); continue; }
+    const r = attempt(fix);
     if (name === "-") process.stdout.write(r.html); else if (r.html !== html) writeFileSync(name, r.html);
     results.push({ page: name, edits: r.edits, findings: r.left });
   }

@@ -128,3 +128,35 @@ test("commands and program code are not mistaken for Kruti Dev", () => {
   const code = "ls -la; fd ds dk --type f\nconst dk = ds[gS]; if (esa &amp;&amp; ls) { fd = ij; }";
   for (const tag of ["pre", "code", "kbd", "samp"]) assert.deepEqual(check(page(`<p>List the files in the folder.</p><${tag}>${code}</${tag}><${tag}><b>${code}</b></${tag}>`)).findings, [], tag);
 });
+
+test("a page without Indian text is none of its business, whatever its lang says", () => {
+  for (const lang of ["", ' lang="english"', ' lang="eng"', ' lang="fr"', ' lang="en"'])
+    assert.deepEqual(check(page("<p>This is the office of the commissioner and it is open all day.</p>", { lang })).findings, [], lang);
+});
+
+test("with Indian text on it, a page that sets no language is told to set one", () => {
+  const f = of(page("<p>This is the office of the commissioner and it is open all day.</p><p>ಕನ್ನಡ ಸುದ್ದಿ</p>", { lang: "" }), "lang");
+  assert.deepEqual(f.map((x) => [x.level, x.selector.split(" > ").pop(), x.fix.lang]), [["warning", "html", "en"], ["error", "p:nth-of-type(2)", "kn"]]);
+});
+
+test("a language menu may name languages from outside India too", () => {
+  const f = of(page(`<p>This page is available in the following languages.</p><a href="/ar">العربية</a><a href="/fa">فارسی</a><a href="/ur">اردو</a>`), "lang");
+  assert.deepEqual(f.map((x) => x.fix?.lang), ["ar", "fa", "ur"]);
+  assert.match(of(page("<p>Office of the district education officer.</p><p>كتاب</p>"), "lang")[0].message, /Urdu, Arabic or Persian/);
+});
+
+test("a large page is checked quickly", () => {
+  const row = "<tr><td>ಸೂಚನೆ</td><td>Notice &amp; circular</td><td><a href=x>ಇಲ್ಲಿ ನೋಡಿ</a></td></tr>";
+  const html = page(`<table>${row.repeat(8000)}</table>`);
+  const t = performance.now();
+  const { findings } = check(html);
+  const ms = performance.now() - t;
+  assert.equal(findings.length, 1);
+  assert.ok(ms < 3000, `${(html.length / 1e6).toFixed(1)} MB took ${ms.toFixed(0)} ms`);
+});
+
+test("very deep nesting works up to 1,000 levels and is refused in plain words beyond", () => {
+  const deep = (n) => page(`${"<div>".repeat(n)}ಕನ್ನಡ${"</div>".repeat(n)}`);
+  assert.equal(of(deep(990), "lang").length, 1);
+  assert.throws(() => check(deep(5000)), /nested more than 1,000 levels deep/);
+});

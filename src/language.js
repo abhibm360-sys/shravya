@@ -4,7 +4,8 @@ import data from "../data/languages.json" with { type: "json" };
 import { SCRIPTS } from "./scripts.js";
 
 const english = new Intl.DisplayNames(["en"], { type: "language" });
-const nameOf = (tag) => { try { return data.languages[tag]?.name ?? english.of(tag); } catch { return tag; } };
+const KNOWN = { ...data.neighbours, ...data.languages };
+const nameOf = (tag) => { try { return KNOWN[tag]?.name ?? english.of(tag); } catch { return tag; } };
 
 // Languages in everyday use in more than one script. CLDR gives only the likeliest one.
 const ALSO = { ks: ["Arab", "Deva"], sd: ["Arab", "Deva"], mni: ["Beng", "Mtei"], sat: ["Olck", "Deva", "Beng", "Orya"], kok: ["Deva", "Knda"] };
@@ -13,7 +14,7 @@ const ALSO = { ks: ["Arab", "Deva"], sd: ["Arab", "Deva"], mni: ["Beng", "Mtei"]
 const tidy = (s) => s.trim().normalize("NFC").toLowerCase();
 const BY_NAME = new Map([["oriya", "or"], ["bengali", "bn"], ["panjabi", "pa"]]);
 const AUTONYM = new Map();
-for (const [code, { name, own }] of Object.entries(data.languages)) {
+for (const [code, { name, own }] of Object.entries(KNOWN)) {
   BY_NAME.set(tidy(name), code);
   for (const o of own) if (o !== name) { BY_NAME.set(tidy(o), code); AUTONYM.set(tidy(o), code); }
 }
@@ -39,6 +40,8 @@ function read(tag) {
   return out;
 }
 
+const INDIAN = new Set(Object.keys(SCRIPTS).filter((s) => s !== "Latn"));
+export const isIndianTag = (tag) => [...(read(tag)?.scripts ?? [])].some((s) => INDIAN.has(s));
 export const usable = (tag) => read(tag) !== null;
 export const primary = (tag) => read(tag)?.primary ?? null;
 export const accepts = (tag, script) => read(tag)?.scripts.has(script) ?? false;
@@ -64,7 +67,7 @@ export function explain(tag) {
 }
 
 const ONLY = { Knda: "kn", Telu: "te", Taml: "ta", Mlym: "ml", Gujr: "gu", Guru: "pa", Orya: "or", Olck: "sat", Mtei: "mni-Mtei" };
-const OPTIONS = { Deva: ["hi", "mr", "ne", "sa", "kok", "mai", "doi", "brx"], Beng: ["bn", "as", "mni"], Arab: ["ur", "ks", "sd"] };
+const OPTIONS = { Deva: ["hi", "mr", "ne", "sa", "kok", "mai", "doi", "brx"], Beng: ["bn", "as", "mni"], Arab: ["ur", "ar", "fa", "ks", "sd"] };
 
 // Everyday grammar words and endings. Words that two of these languages share are left out on purpose.
 const words = (s) => new Set(s.split(" "));

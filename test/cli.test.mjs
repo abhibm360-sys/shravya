@@ -49,3 +49,9 @@ test("mistakes in use get a clear message and exit 2", () => {
     assert.doesNotMatch(r.stderr, /at .*\.js:\d+/, "no stack trace");
   }
 });
+
+test("one unreadable page is named, without a stack trace", () => {
+  const r = run([file("deep.html", `<html>${"<div>".repeat(5000)}ಕನ್ನಡ`)]);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /deep\.html: .*nested more than 1,000 levels/);
+});
