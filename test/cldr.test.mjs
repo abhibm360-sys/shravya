@@ -24,6 +24,6 @@ test("the same words marked as English are all reported", () => {
     const list = names(l);
     const html = `<!doctype html><html lang="en"><body><p>The names of the countries of the world.</p>${list.map((v) => `<p>${v}</p>`).join("")}</body></html>`;
     const { summary } = check(html);
-    assert.equal(summary.misread, list.length, `${l}: ${summary.misread} of ${list.length}`);
+    assert.equal(summary.mismarked, list.length, `${l}: ${summary.mismarked} of ${list.length}`);
   }
 });

@@ -108,12 +108,18 @@ test("line and column point at the element in the source file", () => {
   assert.deepEqual([f.line, f.col], [6, 3]);
 });
 
-test("the summary counts how much Indian-language text would be misread", () => {
+test("the summary counts how much Indian-language text carries the wrong language", () => {
   const { summary } = check(page(`<p>ಕನ್ನಡ</p><p lang="te">తెలుగు</p><p>English text only here.</p>`));
-  assert.deepEqual(summary, { indianPieces: 2, misread: 1, errors: 1, warnings: 0 });
+  assert.deepEqual(summary, { indianPieces: 2, mismarked: 1, errors: 1, warnings: 0 });
 });
 
 test("odd input does not crash it", () => {
   for (const html of ["", " ", "ಕನ್ನಡ", "<", "<p", "<html lang>", "<p lang='ಕನ್ನಡ'>ಕನ್ನಡ</p>", "<svg><text>ಕನ್ನಡ</text></svg>", "<table>ಕನ್ನಡ<tr><td>ಕನ್ನಡ", "\u0000ಕ\ud800"])
     assert.ok(Array.isArray(check(html).findings), html);
+});
+
+test("changing the page language says which parts must then be marked", () => {
+  const f = of(page(`<nav><a href="/">Home page</a></nav><h1>ಸೂಚನೆ</h1><p>ಕಚೇರಿ ಸಮಯ</p><p>ರಜಾದಿನಗಳು</p>`), "lang");
+  assert.equal(f.length, 1);
+  assert.match(f[0].message, /Set lang="kn" on <html>\. Then mark the part still in English \(en\)\./);
 });

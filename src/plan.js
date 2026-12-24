@@ -4,7 +4,7 @@
 //   lang    undefined = no lang attribute, null = an unusable one, string = the current code
 //   canSet  whether a lang attribute can be written on this element
 //   own     needs of the element's own attributes (alt, title, placeholder ...)
-//   texts   [{ needs, canWrap }], one entry per text node; a need is { lang, script }
+//   texts   [{ needs, canWrap }], one entry per text node; a need is { lang, script, size? }
 // Each element either keeps the language it has or gets a new one (1 edit). Text that still differs is
 // wrapped in a <span lang> (1 edit), or counted as unfixable where HTML allows no wrapping.
 import { accepts, primary } from "./language.js";
@@ -17,15 +17,18 @@ export const fits = (ctx, need) => primary(ctx) === primary(need.lang) && accept
 export function plan(root) {
   const langs = [];
   const memo = new Map();
-  let rootIsRight = false; // some text already relies on the page language, so do not switch it without gain
+  const size = {}; // how much text needs each language, to know the page's main one
   (function collect(n) {
     memo.set(n, new Map());
     for (const need of [...n.own, ...n.texts.flatMap((t) => t.needs)]) {
       if (!langs.includes(need.lang)) langs.push(need.lang);
-      if (need.kept && root.lang && fits(root.lang, need)) rootIsRight = true;
+      size[need.lang] = (size[need.lang] || 0) + (need.size ?? 1);
     }
     n.kids.forEach(collect);
   })(root);
+
+  const total = Object.values(size).reduce((a, b) => a + b, 0);
+  const isMain = (lang) => size[lang] * 2 > total;
 
   const lost = (need) => LOST + (need.kept ? LOST_CORRECT : 0);
   const inside = (n, ctx) => {
@@ -42,8 +45,8 @@ export function plan(root) {
     let out = { cost: inside(n, keep), ctx: keep, set: null };
     if (out.cost > 0 && n.canSet) for (const lang of langs) {
       const cost = EDIT + inside(n, lang);
-      // On a tie the edit goes on the innermost element, except that a page language nothing relies on is corrected
-      if (cost < out.cost || (cost === out.cost && n === root && !out.set && !rootIsRight)) out = { cost, ctx: lang, set: lang };
+      // On a tie the edit goes on the innermost element, except that the page's main language goes on the root
+      if (cost < out.cost || (cost === out.cost && n === root && !out.set && isMain(lang))) out = { cost, ctx: lang, set: lang };
     }
     seen.set(inherited, out);
     return out;

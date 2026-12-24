@@ -61,8 +61,8 @@ async function main() {
   if (values.json) out.write(`${JSON.stringify(results, null, 2)}\n`);
   else for (const r of results) {
     const done = r.edits?.length ? `, ${r.edits.length} repair${r.edits.length > 1 ? "s" : ""} made` : "";
-    const misread = r.summary?.misread ? `: ${r.summary.misread} of ${r.summary.indianPieces} pieces of Indian-language text would be misread` : "";
-    out.write(`${r.page}${done}${r.findings.length ? misread : ": no problems found"}\n${r.findings.map((f) => `${print(f)}\n`).join("")}`);
+    const marked = r.summary?.mismarked ? `: ${r.summary.mismarked} of ${r.summary.indianPieces} pieces of Indian-language text carry the wrong language` : "";
+    out.write(`${r.page}${done}${r.findings.length ? marked : ": no problems found"}\n${r.findings.map((f) => `${print(f)}\n`).join("")}`);
   }
   process.exitCode = errors ? 1 : 0;
 }

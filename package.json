@@ -4,14 +4,35 @@
   "description": "Checks whether Indian-language web pages can be read aloud, and repairs their language markup.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
-  "bin": { "shravya": "bin/shravya.js" },
-  "exports": { ".": "./src/index.js", "./axe": "./src/axe.js" },
-  "files": ["src", "data", "bin", "LICENSE", "README.md"],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "shravya": "bin/shravya.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./axe": "./src/axe.js"
+  },
+  "files": [
+    "src",
+    "data",
+    "bin",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node --test test/browser/*.test.mjs"
+    "build": "esbuild src/axe.js --bundle --minify --format=iife --global-name=shravya --target=es2022 --outfile=dist/shravya-axe.js",
+    "test:browser": "npm run -s build && node --test test/browser/*.test.mjs"
   },
-  "dependencies": { "parse5": "^8.1.1" },
-  "devDependencies": { "cldr-localenames-full": "49.1.0" }
+  "dependencies": {
+    "parse5": "^8.1.1"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "cldr-localenames-full": "49.1.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0"
+  }
 }

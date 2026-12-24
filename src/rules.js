@@ -13,7 +13,7 @@ const clip = (s) => { const t = s.replace(/\s+/g, " ").trim(); return t.length >
 export function examine(rootEl, api, { assume = {} } = {}) {
   const { root, pieces, links } = read(rootEl, api);
   const findings = [];
-  if (!root) return { findings, edits: [], summary: { indianPieces: 0, misread: 0, errors: 0, warnings: 0 } };
+  if (!root) return { findings, edits: [], summary: { indianPieces: 0, mismarked: 0, errors: 0, warnings: 0 } };
 
   // 1. Legacy fonts first: that text is not English, whatever its letters look like
   const legacy = new Map();
@@ -38,7 +38,7 @@ export function examine(rootEl, api, { assume = {} } = {}) {
     const mixed = p.runs.some((r) => r.script !== "Latn");
     for (const r of p.runs) {
       const text = p.text.slice(r.start, r.end);
-      const need = { script: r.script, run: r, piece: p, text };
+      const need = { script: r.script, run: r, piece: p, text, size: (text.match(/\p{L}/gu) || []).length };
       if (r.script !== "Latn") {
         if (accepts(p.written, r.script)) { p.owner.push({ ...need, lang: p.written, kept: true }); continue; }
         need.indian = true;
@@ -49,7 +49,7 @@ export function examine(rootEl, api, { assume = {} } = {}) {
       flagged.push(need);
     }
   }
-  const same = {}; // all misread text of one script, to settle short labels by the rest of the page
+  const same = {}; // all mismarked text of one script, to settle short labels by the rest of the page
   for (const n of flagged) if (n.indian && !isAutonym(n.text)) same[n.script] = `${same[n.script] || ""} ${n.text}`;
   const pageGuess = {};
   for (const n of flagged) {
@@ -76,11 +76,12 @@ export function examine(rootEl, api, { assume = {} } = {}) {
       const bad = e.covers.filter((n) => !n.kept);
       if (!bad.length) continue;
       const first = bad.find((n) => n.indian) || bad[0];
-      const extra = edits.filter((x) => x.parent === e && x.covers.every((n) => n.kept)).length;
+      // Text that was right before and has to be marked once the language around it changes
+      const extra = edits.filter((x) => x.parent === e && x.covers.every((n) => n.kept));
       const target = e.type === "wrap" ? `Put <span lang="${e.lang}"> around it.` : `Set lang="${e.lang}" on <${e.node.tag}>.`;
       findings.push({
         rule: "lang", level: bad.some((n) => n.indian) ? "error" : "warning", wcag: e.type === "set" && e.node === root ? "3.1.1" : "3.1.2",
-        message: `${say(first)}. ${target}${extra ? ` Then mark ${extra} part${extra > 1 ? "s" : ""} in the page's old language.` : ""}`,
+        message: `${say(first)}. ${target}${extra.length ? ` Then mark the ${extra.length === 1 ? "part" : `${extra.length} parts`} still in ${[...new Set(extra.map((x) => `${languageName(x.lang)} (${x.lang})`))].join(" and ")}.` : ""}`,
         text: clip(first.text), covers: bad.length,
         fix: { type: e.type, lang: e.lang, ...(e.type === "set" ? { from: first.piece.written } : { text: first.text }) },
         ...at(e.node, e.type === "wrap" ? first.piece.textNode : null, first.run.start), node: e.node.el,
@@ -105,7 +106,7 @@ export function examine(rootEl, api, { assume = {} } = {}) {
   for (const { hit, first, covers } of legacy.values()) findings.push({
     rule: hit.rule, level: hit.rule === "legacy-font" ? "error" : "warning", wcag: null, text: clip(first.text), covers, fix: null, font: hit.font,
     message: hit.rule === "legacy-font"
-      ? `Text in ${hit.font}, a pre-Unicode font: it is stored as "${clip(first.text)}", which no voice, search or translator can read. Convert it to Unicode ${scriptName(hit.script)}.`
+      ? `Text in ${hit.font}, a pre-Unicode font: it is stored as "${clip(first.text)}", which no voice or search box can read. Convert it to Unicode ${scriptName(hit.script)}.`
       : `This looks like ${scriptName(hit.script)} typed in a pre-Unicode font (${hit.encoding}). Convert it to Unicode.`,
     ...at(first.node, first.textNode, first.runs[0].start), node: first.node.el,
   });
@@ -119,5 +120,5 @@ export function examine(rootEl, api, { assume = {} } = {}) {
   findings.sort((a, b) => a.line - b.line || a.col - b.col);
   const count = (level) => findings.filter((f) => f.level === level).length;
   const wrong = new Set(flagged.filter((n) => n.indian).map((n) => n.piece));
-  return { findings, edits, summary: { indianPieces: pieces.filter((p) => p.runs.some((r) => r.script !== "Latn")).length, misread: wrong.size, errors: count("error"), warnings: count("warning") } };
+  return { findings, edits, summary: { indianPieces: pieces.filter((p) => p.runs.some((r) => r.script !== "Latn")).length, mismarked: wrong.size, errors: count("error"), warnings: count("warning") } };
 }
