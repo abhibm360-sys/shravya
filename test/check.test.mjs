@@ -145,14 +145,16 @@ test("a language menu may name languages from outside India too", () => {
   assert.match(of(page("<p>Office of the district education officer.</p><p>كتاب</p>"), "lang")[0].message, /Urdu, Arabic or Persian/);
 });
 
-test("a large page is checked quickly", () => {
+test("work grows in step with the page: four times the rows is nowhere near sixteen times the work", () => {
   const row = "<tr><td>ಸೂಚನೆ</td><td>Notice &amp; circular</td><td><a href=x>ಇಲ್ಲಿ ನೋಡಿ</a></td></tr>";
-  const html = page(`<table>${row.repeat(8000)}</table>`);
-  const t = performance.now();
-  const { findings } = check(html);
-  const ms = performance.now() - t;
-  assert.equal(findings.length, 1);
-  assert.ok(ms < 3000, `${(html.length / 1e6).toFixed(1)} MB took ${ms.toFixed(0)} ms`);
+  const cpu = (rows) => { // processor time, so a busy machine does not matter
+    const html = page(`<table>${row.repeat(rows)}</table>`), t = process.cpuUsage();
+    assert.equal(check(html).findings.length, 1);
+    return process.cpuUsage(t).user;
+  };
+  cpu(2000); // warm up
+  const small = cpu(2000), large = cpu(8000);
+  assert.ok(large < small * 10, `${small / 1000} ms for 2,000 rows, ${large / 1000} ms for 8,000`);
 });
 
 test("very deep nesting works up to 1,000 levels and is refused in plain words beyond", () => {
