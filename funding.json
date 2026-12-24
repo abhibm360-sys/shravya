@@ -1,0 +1,65 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Abhishek BM",
+    "email": "OWNER-FILL@example.com",
+    "phone": "",
+    "description": "I am an individual developer in Karnataka, India. In my own time I build small open-source tools, among them careers-mcp (a server that lets AI assistants read job openings from companies' public career-site feeds) and worked examples of testing and repairing apps. I speak Hindi, Kannada, Telugu and English, so I can check much of the language work in Shravya myself. I work with an AI coding assistant and say so in the project. [OWNER: one sentence on your professional background, without naming your employer.]",
+    "webpageUrl": { "url": "https://github.com/abhibm360-sys" }
+  },
+  "projects": [
+    {
+      "guid": "shravya",
+      "name": "Shravya",
+      "description": "Shravya checks whether web pages in Indian languages can be read aloud by a screen reader, and repairs their language markup.\n\nMany Indian-language pages keep the lang=\"en\" of the template they were built from. We measured what the open-source speech engine eSpeak NG then does: Odia, Telugu, Urdu and Sindhi are spelled out letter by letter, Assamese mostly so, while Kannada and Malayalam are unaffected. Text in fonts from before Unicode, such as Kruti Dev and Nudi, cannot be read by any voice.\n\nExisting open-source checkers test that a language code is present and valid, not that it matches the text. On our 15 test pages with 73 planted problems axe-core reports 5, IBM Equal Access 5 and HTML_CodeSniffer 2. Shravya 0.1 reports 68, with no false alarms on 22 correct pages. We wrote those pages ourselves, so this shows what each tool looks for; results on real websites are part of the plan below.\n\nIt works today as a command line, an axe-core plug-in and a single offline page. A repair changes only lang attributes, uses the fewest edits possible and never alters visible text (tested on 1,500 random pages). Rules are plain data files (CC0) that people can correct without programming.\n\nStatus: new, version 0.1. [OWNER: add real use, if any, on the day you apply: stars, installs, who tried it.]\n\nHow it is made: an AI coding assistant (Claude) wrote most of the code, tests and documentation. [OWNER: one true sentence on what you checked yourself.]",
+      "webpageUrl": { "url": "https://github.com/abhibm360-sys/shravya" },
+      "repositoryUrl": {
+        "url": "https://github.com/abhibm360-sys/shravya",
+        "wellKnown": "https://github.com/abhibm360-sys/shravya/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT", "spdx:CC0-1.0"],
+      "tags": ["accessibility", "indian-languages", "screen-reader", "unicode", "web", "language", "kannada", "hindi", "telugu", "odia"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      { "guid": "bank", "type": "bank", "address": "", "description": "Transfer to an Indian bank account in my own name. Details by email on request." }
+    ],
+    "plans": [
+      {
+        "guid": "m1-rules",
+        "status": "active",
+        "name": "Milestone 1, month 1: rules people can trust",
+        "description": "Deliver: a source for every pre-Unicode font rule, 60 fonts covered; \"click here\" lists checked by fluent speakers (I can do Hindi, Kannada, Telugu; the rest stay marked unchecked until a volunteer has read them); notice text marked as its neighbour in the same script, such as Marathi as Hindi. Proof: public test run, at least 90% of sentences right and under 1% wrong on text held back for the test.",
+        "amount": 30000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "m2-reach",
+        "status": "active",
+        "name": "Milestone 2, month 2: where people already work",
+        "description": "Deliver: command line and axe-core plug-in on npm; a GitHub Action; a Firefox add-on that checks the page you are looking at, for people who do not write code; short guides in English, Hindi and Kannada. Proof: the published packages, and a sample site whose build fails on a wrong language mark and passes after the repair.",
+        "amount": 30000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank"]
+      },
+      {
+        "guid": "m3-measure",
+        "status": "active",
+        "name": "Milestone 3, month 3: how 200 public websites do",
+        "description": "Deliver: an open dataset (CC0) of checks on the home page and two inner pages of 200 public Indian-language websites, read slowly and within robots.txt; 200 random findings checked by hand and the false-alarm rate published whatever it is; the rules offered to axe-core's maintainers. Proof: the dataset, the report, and a post on the FOSS United forum.",
+        "amount": 30000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["bank"]
+      }
+    ],
+    "history": []
+  }
+}

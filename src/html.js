@@ -111,18 +111,18 @@ function declaredFont(el, rules) {
 }
 
 export function applyEdits(html, edits) {
-  const inserts = []; // { at, end, text, order }
+  const inserts = []; // { at, end, text }; edits come in reading order, and the sort below keeps it where two meet
   for (const e of edits) {
     if (e.type === "set") {
       const el = e.node.el, tag = startTag(el), old = (el.sourceCodeLocation.startTag?.attrs || el.sourceCodeLocation.attrs)?.lang;
-      if (old) inserts.push({ at: old.startOffset, end: old.endOffset, text: `lang="${e.lang}"`, order: 1 });
-      else { const at = tag.startOffset + 1 + el.tagName.length; inserts.push({ at, end: at, text: ` lang="${e.lang}"`, order: 1 }); }
+      if (old) inserts.push({ at: old.startOffset, end: old.endOffset, text: `lang="${e.lang}"` });
+      else { const at = tag.startOffset + 1 + el.tagName.length; inserts.push({ at, end: at, text: ` lang="${e.lang}"` }); }
     } else {
       const { run, piece } = e.covers[0], o = offsets(html, piece.textNode);
-      inserts.push({ at: o[run.start], end: o[run.start], text: `<span lang="${e.lang}">`, order: 2 }, { at: o[run.end], end: o[run.end], text: "</span>", order: 0 });
+      inserts.push({ at: o[run.start], end: o[run.start], text: `<span lang="${e.lang}">` }, { at: o[run.end], end: o[run.end], text: "</span>" });
     }
   }
-  inserts.sort((a, b) => a.at - b.at || a.order - b.order);
+  inserts.sort((a, b) => a.at - b.at);
   let out = "", from = 0;
   for (const i of inserts) { out += html.slice(from, i.at) + i.text; from = i.end; }
   return out + html.slice(from);

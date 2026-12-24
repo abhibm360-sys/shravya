@@ -28,6 +28,11 @@ test("text written as character references is wrapped at the right place", () =>
   assert.equal(fix(html).html, html.replace(/((&#\d+;)+)/, '<span lang="kn">$1</span>'));
 });
 
+test("two languages touching without a space get two marks, in order", () => {
+  const html = page("<p>Both names ಕನ್ನಡతెలుగు are used in this English sentence.</p>");
+  assert.equal(fix(html).html, html.replace("ಕನ್ನಡతెలుగు", '<span lang="kn">ಕನ್ನಡ</span><span lang="te">తెలుగు</span>'));
+});
+
 test("attributes, unquoted values, single quotes and self-closing tags are handled", () => {
   for (const [body, want] of [
     [`<img src=a.png alt="ಲಾಂಛನ"/>`, `<img lang="kn" src=a.png alt="ಲಾಂಛನ"/>`],

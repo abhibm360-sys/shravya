@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "bin": {
     "shravya": "bin/shravya.js"
@@ -34,5 +34,18 @@
     "cldr-localenames-full": "49.1.0",
     "esbuild": "0.28.2",
     "playwright-core": "1.63.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhibm360-sys/shravya.git"
+  },
+  "keywords": [
+    "accessibility",
+    "indian-languages",
+    "screen-reader",
+    "lang",
+    "unicode",
+    "axe-core",
+    "a11y"
+  ]
 }
