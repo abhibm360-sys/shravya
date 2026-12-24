@@ -21,14 +21,14 @@ export function examine(rootEl, api, { assume = {} } = {}) {
     if (p.runs.some((r) => r.script !== "Latn")) continue;
     const font = legacyFont(p.font);
     const hit = font && !looksEnglish(p.text) ? { rule: "legacy-font", key: font.font, ...font } : (() => {
-      const t = legacyText(p.text);
+      const t = !p.code && legacyText(p.text);
       return t && { rule: "legacy-text", key: t.encoding, ...t };
     })();
     if (!hit) continue;
     p.legacy = true;
     const k = `${hit.rule} ${hit.key}`;
-    if (!legacy.has(k)) legacy.set(k, { hit, first: p, covers: 0 });
-    legacy.get(k).covers++;
+    if (!legacy.has(k)) legacy.set(k, { hit, first: p, nodes: [] });
+    legacy.get(k).nodes.push(p.node.el);
   }
 
   // 2. Which language does each run of text need?
@@ -84,13 +84,13 @@ export function examine(rootEl, api, { assume = {} } = {}) {
         message: `${say(first)}. ${target}${extra.length ? ` Then mark the ${extra.length === 1 ? "part" : `${extra.length} parts`} still in ${[...new Set(extra.map((x) => `${languageName(x.lang)} (${x.lang})`))].join(" and ")}.` : ""}`,
         text: clip(first.text), covers: bad.length,
         fix: { type: e.type, lang: e.lang, ...(e.type === "set" ? { from: first.piece.written } : { text: first.text }) },
-        ...at(e.node, e.type === "wrap" ? first.piece.textNode : null, first.run.start), node: e.node.el,
+        ...at(e.node, e.type === "wrap" ? first.piece.textNode : null, first.run.start), node: e.node.el, nodes: bad.map((n) => n.piece.node.el),
       });
     }
     for (const n of p.missed.filter((n) => !n.kept)) findings.push({
       rule: "lang", level: n.indian ? "error" : "warning", wcag: "3.1.2", text: clip(n.text), covers: 1, fix: null,
       message: `${say(n)}, next to text in another language inside ${n.piece.attr ? `${/^[aeio]/.test(n.piece.attr) ? "an" : "a"} ${n.piece.attr} attribute` : `<${n.piece.node.tag}>`}. HTML cannot mark part of it: write it in one language.`,
-      ...at(n.piece.node, null, 0), node: n.piece.node.el,
+      ...at(n.piece.node, null, 0), node: n.piece.node.el, nodes: [n.piece.node.el],
     });
   }
   for (const script of new Set(flagged.filter((n) => !n.lang).map((n) => n.script))) {
@@ -99,22 +99,22 @@ export function examine(rootEl, api, { assume = {} } = {}) {
     findings.push({
       rule: "lang", level: "error", wcag: "3.1.2", text: clip(group[0].text), covers: group.length, fix: null,
       message: `${say(group[0])}. Is it ${names.slice(0, -1).join(", ")} or ${names.at(-1)}? Too little text to tell: say which with --assume ${script}=${group[0].options[0]}.`,
-      ...at(group[0].piece.node, group[0].piece.textNode, group[0].run.start), node: group[0].piece.node.el,
+      ...at(group[0].piece.node, group[0].piece.textNode, group[0].run.start), node: group[0].piece.node.el, nodes: group.map((n) => n.piece.node.el),
     });
   }
 
-  for (const { hit, first, covers } of legacy.values()) findings.push({
-    rule: hit.rule, level: hit.rule === "legacy-font" ? "error" : "warning", wcag: null, text: clip(first.text), covers, fix: null, font: hit.font,
+  for (const { hit, first, nodes } of legacy.values()) findings.push({
+    rule: hit.rule, level: hit.rule === "legacy-font" ? "error" : "warning", wcag: null, text: clip(first.text), covers: nodes.length, fix: null, font: hit.font,
     message: hit.rule === "legacy-font"
       ? `Text in ${hit.font}, a pre-Unicode font: it is stored as "${clip(first.text)}", which no voice or search box can read. Convert it to Unicode ${scriptName(hit.script)}.`
       : `This looks like ${scriptName(hit.script)} typed in a pre-Unicode font (${hit.encoding}). Convert it to Unicode.`,
-    ...at(first.node, first.textNode, first.runs[0].start), node: first.node.el,
+    ...at(first.node, first.textNode, first.runs[0].start), node: first.node.el, nodes,
   });
 
   for (const l of links) {
     const hit = vagueLink(l.name);
     if (hit) findings.push({ rule: "vague-link", level: "warning", wcag: "2.4.4", text: clip(l.name), covers: 1, fix: null,
-      message: `The link is called "${clip(l.name)}". Name the thing it opens.`, ...at(l.node, null, 0), node: l.node.el });
+      message: `The link is called "${clip(l.name)}". Name the thing it opens.`, ...at(l.node, null, 0), node: l.node.el, nodes: [l.node.el] });
   }
 
   findings.sort((a, b) => a.line - b.line || a.col - b.col);

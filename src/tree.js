@@ -6,6 +6,7 @@ import { usable } from "./language.js";
 const SILENT = new Set(["script", "style", "template", "noscript", "meta", "link", "base", "math", "canvas", "object"]);
 const CLOSED = new Set(["iframe"]); // spoken by title only
 const NO_WRAP = new Set(["title", "option", "textarea", "select", "optgroup", "datalist"]);
+const CODE = new Set(["pre", "code", "kbd", "samp", "tt", "var"]);
 const SPOKEN = ["title", "aria-label", "aria-description", "aria-placeholder", "aria-roledescription", "aria-valuetext"];
 
 function spokenAttributes(tag, api, el) {
@@ -31,7 +32,7 @@ export function read(rootEl, api) {
     const attr = api.attr(el, "lang");
     const written = attr === null ? ctx.written : attr.trim();
     const node = { el, tag, parent, lang: attr === null ? undefined : usable(attr) ? attr.trim() : null, canSet: api.canSet(el), own: [], texts: [], kids: [] };
-    const here = { written, font: api.font(el) ?? ctx.font, canWrap: ctx.canWrap && !NO_WRAP.has(tag) && api.isHtml(el) };
+    const here = { written, font: api.font(el) ?? ctx.font, canWrap: ctx.canWrap && !NO_WRAP.has(tag) && api.isHtml(el), code: ctx.code || CODE.has(tag) };
     for (const name of spokenAttributes(tag, api, el)) {
       const v = api.attr(el, name);
       if (v) add(v, node, { attr: name, written, font: null, owner: node.own });
@@ -40,7 +41,7 @@ export function read(rootEl, api) {
       if (api.isText(child)) {
         const slot = { needs: [], canWrap: here.canWrap && api.canWrap(child), textNode: child };
         node.texts.push(slot);
-        add(api.text(child), node, { textNode: child, written, font: here.font, owner: slot.needs });
+        add(api.text(child), node, { textNode: child, written, font: here.font, code: here.code, owner: slot.needs });
       } else if (api.isElement(child)) {
         const kid = walk(child, node, here);
         if (kid) node.kids.push(kid);

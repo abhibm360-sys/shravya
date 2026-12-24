@@ -66,3 +66,22 @@ test("axe's own rules still work next to it", async () => {
   const ids = await page.evaluate(async () => { document.body.innerHTML = "<img src=x>"; return (await axe.run(document, { runOnly: { type: "rule", values: ["image-alt", "shravya-lang"] } })).violations.map((v) => v.id); });
   assert.deepEqual(ids, ["image-alt"]);
 });
+
+test("an old <font face> tag is seen although the browser rejects a name with a number in it", async () => {
+  // Chrome ignores face="Kruti Dev 010" ("010" is no CSS word), so everybody sees the gibberish
+  const found = await run(doc(`<font face="Kruti Dev 010">Hkkjr <b>ljdkj</b></font><p style="font-family:Arial">Plain text</p>`));
+  assert.deepEqual(found.map((v) => v.id), ["shravya-legacy-font"]);
+  assert.equal(await page.evaluate(() => shravya.examineDocument(document).findings[0].covers), 2);
+});
+
+test("command line and browser agree on every bench page", async () => {
+  const { pages, traps } = await import("../../bench/pages.mjs");
+  const { check } = await import("../../src/index.js");
+  const short = (f) => `${f.rule} ${f.level} ${f.covers} ${f.fix?.type} ${f.fix?.lang} ${f.selector}`;
+  for (const [name, html] of Object.entries({ ...pages(false), ...traps, ...Object.fromEntries(Object.entries(pages(true)).map(([k, v]) => [`${k}-ok`, v])) })) {
+    await page.setContent(html);
+    await page.evaluate(PLUGIN);
+    const live = await page.evaluate(() => shravya.examineDocument(document).findings.map(({ node, nodes, ...f }) => f));
+    assert.deepEqual(live.map(short).sort(), check(html).findings.map(short).sort(), name);
+  }
+});

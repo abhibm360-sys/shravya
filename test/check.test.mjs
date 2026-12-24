@@ -123,3 +123,8 @@ test("changing the page language says which parts must then be marked", () => {
   assert.equal(f.length, 1);
   assert.match(f[0].message, /Set lang="kn" on <html>\. Then mark the part still in English \(en\)\./);
 });
+
+test("commands and program code are not mistaken for Kruti Dev", () => {
+  const code = "ls -la; fd ds dk --type f\nconst dk = ds[gS]; if (esa &amp;&amp; ls) { fd = ij; }";
+  for (const tag of ["pre", "code", "kbd", "samp"]) assert.deepEqual(check(page(`<p>List the files in the folder.</p><${tag}>${code}</${tag}><${tag}><b>${code}</b></${tag}>`)).findings, [], tag);
+});

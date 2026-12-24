@@ -1,0 +1,28 @@
+{
+  "about": "The 22 scheduled languages of India and English: English name, then the language's name for itself. First entries come from Unicode CLDR 49 and are checked by a test; browsers ship too little of this data to rely on.",
+  "languages": {
+    "as": {"name": "Assamese", "own": ["অসমীয়া"]},
+    "bn": {"name": "Bangla", "own": ["বাংলা", "বাঙলা"]},
+    "brx": {"name": "Bodo", "own": ["बर’"]},
+    "doi": {"name": "Dogri", "own": ["डोगरी"]},
+    "en": {"name": "English", "own": ["English"]},
+    "gu": {"name": "Gujarati", "own": ["ગુજરાતી"]},
+    "hi": {"name": "Hindi", "own": ["हिन्दी", "हिंदी"]},
+    "kn": {"name": "Kannada", "own": ["ಕನ್ನಡ"]},
+    "kok": {"name": "Konkani", "own": ["कोंकणी"]},
+    "ks": {"name": "Kashmiri", "own": ["کٲشُر"]},
+    "mai": {"name": "Maithili", "own": ["मैथिली"]},
+    "ml": {"name": "Malayalam", "own": ["മലയാളം"]},
+    "mni": {"name": "Manipuri", "own": ["মৈতৈলোন্"]},
+    "mr": {"name": "Marathi", "own": ["मराठी"]},
+    "ne": {"name": "Nepali", "own": ["नेपाली"]},
+    "or": {"name": "Odia", "own": ["ଓଡ଼ିଆ", "ଓଡିଆ"]},
+    "pa": {"name": "Punjabi", "own": ["ਪੰਜਾਬੀ"]},
+    "sa": {"name": "Sanskrit", "own": ["संस्कृत भाषा"]},
+    "sat": {"name": "Santali", "own": ["ᱥᱟᱱᱛᱟᱲᱤ"]},
+    "sd": {"name": "Sindhi", "own": ["سنڌي"]},
+    "ta": {"name": "Tamil", "own": ["தமிழ்"]},
+    "te": {"name": "Telugu", "own": ["తెలుగు"]},
+    "ur": {"name": "Urdu", "own": ["اردو", "اُردُو"]}
+  }
+}

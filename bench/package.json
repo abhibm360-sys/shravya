@@ -1,0 +1,8 @@
+{
+  "name": "shravya-bench",
+  "private": true,
+  "type": "module",
+  "description": "Compares Shravya with three open-source accessibility engines. Kept apart so that using Shravya does not install them.",
+  "scripts": { "bench": "node run.mjs" },
+  "dependencies": { "accessibility-checker-engine": "4.0.36", "axe-core": "4.14.1", "html_codesniffer": "2.5.1", "playwright-core": "1.63.0" }
+}

@@ -1,22 +1,21 @@
 // What a lang code means, which scripts it covers, and which language a piece of text is likely to be in.
-// Scripts and names come from the Unicode CLDR data built into Node and browsers, so there is no table to maintain.
+// Script knowledge comes from the Unicode CLDR data built into Node and browsers.
+import data from "../data/languages.json" with { type: "json" };
 import { SCRIPTS } from "./scripts.js";
 
 const english = new Intl.DisplayNames(["en"], { type: "language" });
-const nameOf = (tag) => { try { return english.of(tag); } catch { return tag; } };
+const nameOf = (tag) => { try { return data.languages[tag]?.name ?? english.of(tag); } catch { return tag; } };
 
 // Languages in everyday use in more than one script. CLDR gives only the likeliest one.
 const ALSO = { ks: ["Arab", "Deva"], sd: ["Arab", "Deva"], mni: ["Beng", "Mtei"], sat: ["Olck", "Deva", "Beng", "Orya"], kok: ["Deva", "Knda"] };
 
-export const SCHEDULED = ["as", "bn", "brx", "doi", "gu", "hi", "kn", "kok", "ks", "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"];
-
 // "Kannada", "ಕನ್ನಡ" -> kn, for people who write the name where the code belongs, and for language menus
-const BY_NAME = new Map([["oriya", "or"], ["bengali", "bn"], ["panjabi", "pa"], ["हिंदी", "hi"], ["ಇಂಗ್ಲಿಷ್", "en"]]);
-const AUTONYM = new Map([["हिंदी", "hi"]]);
-for (const code of [...SCHEDULED, "en"]) {
-  const own = new Intl.DisplayNames([code], { type: "language" }).of(code);
-  BY_NAME.set(nameOf(code).toLowerCase(), code);
-  if (own && own !== code && own.toLowerCase() !== nameOf(code).toLowerCase()) { BY_NAME.set(own.toLowerCase(), code); AUTONYM.set(own.normalize("NFC"), code); }
+const tidy = (s) => s.trim().normalize("NFC").toLowerCase();
+const BY_NAME = new Map([["oriya", "or"], ["bengali", "bn"], ["panjabi", "pa"]]);
+const AUTONYM = new Map();
+for (const [code, { name, own }] of Object.entries(data.languages)) {
+  BY_NAME.set(tidy(name), code);
+  for (const o of own) if (o !== name) { BY_NAME.set(tidy(o), code); AUTONYM.set(tidy(o), code); }
 }
 
 const cache = new Map();
@@ -48,7 +47,7 @@ export const accepts = (tag, script) => read(tag)?.scripts.has(script) ?? false;
 export function canonical(tag) {
   const t = String(tag ?? "").trim().replaceAll("_", "-");
   if (!t) return null;
-  if (BY_NAME.has(t.toLowerCase())) return BY_NAME.get(t.toLowerCase());
+  if (BY_NAME.has(tidy(t))) return BY_NAME.get(tidy(t));
   try { const c = Intl.getCanonicalLocales(t)[0]; return usable(c) ? c : null; } catch { return null; }
 }
 
@@ -97,10 +96,10 @@ function guessArab(text) {
 // -> { lang, sure, options }. lang is null when the text could be several languages: ask, do not guess.
 export function guess(script, text) {
   if (ONLY[script]) return { lang: ONLY[script], sure: true, options: [ONLY[script]] };
-  const lang = AUTONYM.get(text.trim().normalize("NFC")) ?? { Deva: guessDeva, Beng: guessBeng, Arab: guessArab }[script]?.(text) ?? null;
+  const lang = AUTONYM.get(tidy(text)) ?? { Deva: guessDeva, Beng: guessBeng, Arab: guessArab }[script]?.(text) ?? null;
   return { lang, sure: lang !== null, options: lang ? [lang] : OPTIONS[script] || [] };
 }
-export const isAutonym = (text) => AUTONYM.has(text.trim().normalize("NFC"));
+export const isAutonym = (text) => AUTONYM.has(tidy(text));
 export const scriptName = (script) => SCRIPTS[script].replace("_", " ");
 
 const GRAMMAR = words("the of and to in is for on with by at from this that are be as or an it its will not has have was were which your you we our all any may shall can");

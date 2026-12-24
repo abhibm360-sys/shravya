@@ -1,7 +1,7 @@
 import { applyEdits, load, visibleText } from "./html.js";
 import { examine } from "./rules.js";
 
-const tidy = ({ node, ...f }) => f;
+const tidy = ({ node, nodes, ...f }) => f; // no parser internals in the result
 
 // -> { findings, summary }
 export function check(html, options) {

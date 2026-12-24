@@ -17,7 +17,7 @@ export function register(axe, options) {
       found = { at: performance.now(), by: new Map() };
       for (const f of examineDocument(document, options).findings) {
         const key = found.by.get(f.node) || {};
-        (key[f.rule] ||= []).push(f.message);
+        (key[f.rule] ||= []).push(f);
         found.by.set(f.node, key);
       }
     }
@@ -27,7 +27,12 @@ export function register(axe, options) {
   axe.configure({
     checks: names.map((rule) => ({
       id: `shravya-${rule}-check`,
-      evaluate(node) { this.data({ message: look(node, rule).join(" ") }); return false; },
+      evaluate(node) {
+        const list = look(node, rule);
+        this.data({ message: list.map((f) => f.message).join(" ") });
+        this.relatedNodes(list.flatMap((f) => f.nodes).filter((n) => n !== node));
+        return false;
+      },
       metadata: { impact: RULES[rule].impact, messages: { pass: "Fine", fail: "${data.message}" } },
     })),
     rules: names.map((rule) => ({
