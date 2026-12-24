@@ -1,0 +1,17 @@
+{
+  "name": "shravya",
+  "version": "0.1.0",
+  "description": "Checks whether Indian-language web pages can be read aloud, and repairs their language markup.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "shravya": "bin/shravya.js" },
+  "exports": { ".": "./src/index.js", "./axe": "./src/axe.js" },
+  "files": ["src", "data", "bin", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node --test test/browser/*.test.mjs"
+  },
+  "dependencies": { "parse5": "^8.1.1" },
+  "devDependencies": { "cldr-localenames-full": "49.1.0" }
+}
