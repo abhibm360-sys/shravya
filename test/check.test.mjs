@@ -97,7 +97,7 @@ test("legacy text is found even when the font is named in a stylesheet we cannot
   assert.equal(f[0].level, "warning");
 });
 
-test("links and buttons named 'click here' in an Indian language are reported once each", () => {
+test("links named 'click here' in an Indian language are reported once each", () => {
   const f = of(page(`<a href="/a">ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ</a><a href="/b"><b>और पढ़ें</b></a><a href="/c" aria-label="ವೇಳಾಪಟ್ಟಿ">ಇಲ್ಲಿ</a><a name="x">ಇಲ್ಲಿ</a>`, { lang: ' lang="kn"' }), "vague-link");
   assert.equal(f.length, 2);
   assert.ok(f.every((x) => x.level === "warning" && x.wcag === "2.4.4"));

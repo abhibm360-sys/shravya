@@ -60,7 +60,7 @@ function randomPage(r) {
   const pick = (a) => a[Math.floor(r() * a.length)];
   const lang = () => pick(["", "", "", ' lang="en"', ' lang="kn"', " lang='ka'", " lang=hi", ' lang="kan"', ' lang=""', ' lang="kannada"']);
   const words = () => Array.from({ length: 1 + Math.floor(r() * 4) }, () => pick(WORDS[pick(Object.keys(WORDS))])).join(pick([" ", " &amp; ", ", ", "\n", " <br> ", " 12 "]));
-  const el = (d) => { const tag = pick(["p", "div", "span", "li", "b", "a href=x", "td", "h2", "button"]); const name = tag.split(" ")[0];
+  const el = (d) => { const tag = pick(["p", "div", "em", "li", "b", "a href=x", "td", "h2", "button"]); const name = tag.split(" ")[0];
     return `<${tag}${lang()}${r() > 0.85 ? ` title="${words().replace(/<br>/g, "")}"` : ""}>${r() > 0.3 ? words() : ""}${d ? Array.from({ length: Math.floor(r() * 3) }, () => el(d - 1)).join(r() > 0.5 ? " " : words()) : ""}</${name}>`; };
   return `<!doctype html><html${lang()}><head><title>${words().replace(/<br>/g, "")}</title></head><body>${Array.from({ length: 1 + Math.floor(r() * 4) }, () => el(3)).join("\n")}</body></html>`;
 }
