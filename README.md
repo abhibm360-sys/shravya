@@ -91,7 +91,7 @@ The others are good tools doing a different job: they check that a language code
 - It does not notice Hindi written in Latin letters and marked as English. The one such case in the bench is missed.
 - On the command line it cannot see fonts named in external stylesheets. The axe-core plug-in can.
 - It does not convert pre-Unicode text to Unicode. It tells you where a converter is needed.
-- The font list and the "click here" lists were compiled from general knowledge. No fluent speaker has reviewed them yet (see `reviewed` in `data/vague-links.json`).
+- The font list and the "click here" lists were compiled from general knowledge. So far only the Kannada list has been read by someone who reads the language (see `reviewed` in `data/vague-links.json`).
 
 ## Related work
 
@@ -108,6 +108,6 @@ npm run test:browser           # 15 more in Chrome
 
 ## How it was made
 
-An AI coding assistant (Claude) wrote most of the code, tests and documentation, tests first. [OWNER: one true sentence on what you checked yourself, for example the Hindi, Kannada and Telugu lists.] Every number above comes from a script in this repository.
+An AI coding assistant (Claude) wrote most of the code, tests and documentation, tests first. I read the Kannada list of link texts myself. Every number above comes from a script in this repository.
 
 Code: MIT. Files in `data/`: CC0, use them in any project.

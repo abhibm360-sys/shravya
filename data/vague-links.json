@@ -1,6 +1,6 @@
 {
   "about": "Link names that say nothing about where the link goes. Matched as the whole name after removing case, punctuation, arrows and joiners. 'reviewed' lists the languages a fluent speaker has checked.",
-  "reviewed": [],
+  "reviewed": ["kn"],
   "names": {
     "en": ["click here", "click", "click this", "here", "read more", "more", "learn more", "know more", "see more", "view more", "more info", "more information", "more details", "details", "this link"],
     "hi": ["यहाँ क्लिक करें", "यहां क्लिक करें", "क्लिक करें", "यहाँ", "यहां", "और पढ़ें", "आगे पढ़ें", "अधिक पढ़ें", "अधिक", "अधिक जानें", "और जानें", "अधिक जानकारी", "अधिक जानकारी के लिए यहाँ क्लिक करें", "अधिक जानकारी के लिए यहां क्लिक करें", "अधिक देखें", "और देखें"],
