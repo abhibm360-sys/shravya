@@ -2,7 +2,7 @@
   font: 1.0625rem/1.6 system-ui, "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Oriya", sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --ink: #ece9e2; --soft: #b3aea4; --paper: #181715; --line: #47433c; --field: #211f1c; --mark: #f0a283; --act: #a7d7b5; --on-act: #0d2415; } }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 46rem; padding: 2rem 1.25rem 3rem; background: var(--paper); color: var(--ink); }
+body { overflow-wrap: break-word; margin: 0 auto; max-width: 46rem; padding: 2rem 1.25rem 3rem; background: var(--paper); color: var(--ink); }
 .name { margin: 0; color: var(--mark); font-size: 1.25rem; word-spacing: .4em; }
 h1 { margin: .25rem 0 .75rem; font-size: clamp(1.6rem, 5.5vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
 .lead { margin: 0; font-size: 1.15rem; color: var(--soft); }
@@ -27,4 +27,5 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 th, td { padding: .4rem .5rem .4rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: bottom; }
 td, thead th:not(:first-child) { text-align: right; }
 tbody th { font-weight: 400; }
+@media (max-width: 30rem) { th, td { padding-right: .35rem; font-size: .9375rem; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto; } }
 footer { margin-top: 2.5rem; color: var(--soft); }

@@ -103,7 +103,7 @@ The rules live in `data/` as plain JSON. If you read Indian languages, checking 
 
 ```bash
 npm install && npm test        # 73 tests
-npm run test:browser           # 15 more in Chrome
+npm run test:browser           # 16 more in Chrome
 ```
 
 ## How it was made

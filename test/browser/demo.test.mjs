@@ -57,6 +57,15 @@ test("nothing leaves the browser: no requests, and the page's own policy forbids
   assert.equal(await page.evaluate(() => fetch("https://example.org/").then(() => "sent", () => "blocked")), "blocked");
 });
 
+test("fits a small phone even with a wide replacement font and large text", async () => {
+  await page.reload();
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const font of ["17px 'DejaVu Sans', Verdana, sans-serif", "20px monospace"]) {
+    await page.evaluate((font) => { document.documentElement.style.font = font; }, font);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, font);
+  }
+});
+
 test("passes axe-core (WCAG A and AA) and its own check, before and after use", async () => {
   await page.reload();
   const css = await page.context().newCDPSession(page);
